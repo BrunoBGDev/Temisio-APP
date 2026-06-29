@@ -8,29 +8,29 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('task_label_task', function (Blueprint $table) {
+        Schema::create('workspace_user', function (Blueprint $table) {
 
             $table->id();
 
-            $table->foreignId('task_id')
+            $table->foreignId('workspace_id')
                 ->constrained()
                 ->cascadeOnDelete();
 
-            $table->foreignId('task_label_id')
+            $table->foreignId('user_id')
                 ->constrained()
                 ->cascadeOnDelete();
 
             $table->timestamps();
 
             $table->unique([
-                'task_id',
-                'task_label_id'
+                'workspace_id',
+                'user_id'
             ]);
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('task_label_task');
+        Schema::dropIfExists('workspace_user');
     }
 };

@@ -6,24 +6,36 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    /**
+     * Run the migrations.
+     */
     public function up(): void
     {
         Schema::create('task_categories', function (Blueprint $table) {
             $table->id();
-
-            $table->foreignId('user_id')
+            $table->uuid('uuid')->unique();
+            $table->foreignId('project_id')
                 ->constrained()
                 ->cascadeOnDelete();
-
-            $table->string('name');
-
-            $table->string('color')
+            $table->string('name',120);
+            $table->string('color',20)
                 ->default('#f97316');
-
+            $table->string('icon',100)
+                ->nullable();
+            $table->unsignedInteger('sort_order')
+                ->default(0);
             $table->timestamps();
+            $table->softDeletes();
+            $table->unique([
+                'project_id',
+                'name'
+            ]);
         });
     }
 
+    /**
+     * Reverse the migrations.
+     */
     public function down(): void
     {
         Schema::dropIfExists('task_categories');

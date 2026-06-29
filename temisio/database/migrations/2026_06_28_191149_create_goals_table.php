@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('tasks', function (Blueprint $table) {
+        Schema::create('goals', function (Blueprint $table) {
 
             $table->id();
 
@@ -16,26 +16,18 @@ return new class extends Migration
                 ->constrained()
                 ->cascadeOnDelete();
 
-            $table->foreignId('category_id')
-                ->nullable()
-                ->constrained('task_categories')
-                ->nullOnDelete();
-
             $table->string('title');
 
             $table->text('description')
                 ->nullable();
 
-            $table->tinyInteger('priority')
-                ->default(3);
-
-            $table->string('status')
-                ->default('pending');
-
-            $table->timestamp('due_date')
+            $table->integer('target_value')
                 ->nullable();
 
-            $table->timestamp('completed_at')
+            $table->integer('current_value')
+                ->default(0);
+
+            $table->date('target_date')
                 ->nullable();
 
             $table->timestamps();
@@ -44,6 +36,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('tasks');
+        Schema::dropIfExists('goals');
     }
 };

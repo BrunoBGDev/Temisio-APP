@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('task_labels', function (Blueprint $table) {
+        Schema::create('habits', function (Blueprint $table) {
 
             $table->id();
 
@@ -16,10 +16,13 @@ return new class extends Migration
                 ->constrained()
                 ->cascadeOnDelete();
 
-            $table->string('name');
+            $table->string('title');
 
-            $table->string('color')
-                ->default('#f97316');
+            $table->string('frequency')
+                ->default('daily');
+
+            $table->integer('streak')
+                ->default(0);
 
             $table->timestamps();
         });
@@ -27,6 +30,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('task_labels');
+        Schema::dropIfExists('habits');
     }
 };
